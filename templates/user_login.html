@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="login-box">
+    <h2>Mobile OTP Login</h2>
+
+    <form action="/send_otp" method="post">
+        <input type="text" name="mobile" placeholder="Enter Mobile Number" required pattern="[0-9]{10}">
+        <button type="submit">Send OTP</button>
+    </form>
+</div>
+
+</body>
+</html>

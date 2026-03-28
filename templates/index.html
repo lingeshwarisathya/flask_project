@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Geo-tagged Image Capture</title>
+    <style>
+        video, canvas { border: 1px solid #ccc; }
+        button { margin-top: 10px; padding: 10px; }
+    </style>
+</head>
+<body>
+
+<h2>📸 Capture Geo-Tagged Image</h2>
+
+<video id="video" width="400" autoplay></video><br>
+<button onclick="captureImage()">Capture Image</button>
+
+<canvas id="canvas" width="400" height="300" style="display:none;"></canvas>
+
+<script>
+const video = document.getElementById("video");
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+// Access camera
+navigator.mediaDevices.getUserMedia({ video: true })
+    .then(stream => video.srcObject = stream)
+    .catch(err => alert("Camera access denied"));
+
+
+function captureImage() {
+    navigator.geolocation.getCurrentPosition(position => {
+
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
+
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        const imageData = canvas.toDataURL("image/jpeg");
+
+        fetch("/capture", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                image: imageData,
+                latitude: lat,
+                longitude: lon
+            })
+        })
+        .then(res => res.json())
+        .then(data => {
+            alert("Image saved with GPS!\n" +
+                  "Lat: " + data.latitude +
+                  "\nLon: " + data.longitude);
+        });
+
+    }, error => {
+        alert("Location permission denied");
+    });
+}
+</script>
+
+</body>
+</html>
