@@ -1,0 +1,169 @@
+<!DOCTYPE html> 
+<html>
+<head>
+<title>User Dashboard</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#f4f4f4;
+}
+
+.layout{
+display:flex;
+}
+
+/* ✅ SIDEBAR COLOR CHANGE */
+.sidebar{
+width:230px;
+min-height:100vh;
+background:#2f2f2f;   /* 👈 Grey color */
+color:white;
+padding:20px;
+}
+
+.logo{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+padding:20px 0;
+font-size:22px;
+font-weight:bold;
+}
+
+.logo i{
+font-size:32px;
+}
+
+.sidebar a{
+display:block;
+color:white;
+text-decoration:none;
+padding:12px;
+margin-bottom:10px;
+border-radius:8px;
+}
+
+/* 🔥 Smooth hover */
+.sidebar a:hover{
+background:rgba(255,255,255,0.1);
+}
+
+.main{
+flex:1;
+padding:20px;
+}
+
+h2{
+background:#333;
+color:white;
+padding:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<div class="sidebar">
+
+<div class="logo">
+<i class="fas fa-city"></i>
+<span>DCMP</span>
+</div>
+
+<a href="/dashboard">🏠 Dashboard</a>
+<a href="/categories">➕ Register Complaint</a>
+<a href="{{ url_for('pending_page') }}">⏳ Pending Problems</a>
+<a href="{{ url_for('resolved_page') }}">✅ Resolved Problems</a>
+<a href="/logout">🚪 Logout</a>
+
+</div>
+
+<div class="main">
+
+<h2>Complaint Summary</h2>
+
+<p style="font-size:18px;font-weight:bold;">
+Resolution Timer: <span id="timer"></span>
+</p>
+
+<div style="display:flex;gap:30px;margin-top:20px;">
+
+<div style="padding:20px;background:#f0f0f0;border-radius:10px;">
+<h3>Total Complaints</h3>
+<h1>{{ total }}</h1>
+</div>
+
+<div style="padding:20px;background:#d4edda;border-radius:10px;">
+<h3>Resolved</h3>
+<h1>{{ resolved }}</h1>
+</div>
+
+<div style="padding:20px;background:#fff3cd;border-radius:10px;">
+<h3>Pending</h3>
+<h1>{{ pending }}</h1>
+</div>
+
+</div>
+
+<h2 style="margin-top:30px;">Your Complaints</h2>
+
+{% for c in complaints %}
+<div style="background:white;padding:15px;margin-top:10px;border-radius:10px;">
+    <p><b>Tracking ID:</b> {{ c.tracking_id }}</p>
+    <p><b>Title:</b> {{ c.title }}</p>
+    <p><b>Description:</b> {{ c.description }}</p>
+    <p><b>Status:</b> {{ c.status }}</p>
+    <p><b>Time:</b> {{ c.created_at }}</p>
+</div>
+{% endfor %}
+
+</div>
+
+</div>
+
+<script>
+
+let key = "complaintStart_" + "{{ session['email'] }}";
+
+/* ✅ Always reset timer */
+localStorage.setItem(key, new Date().getTime());
+
+let start = localStorage.getItem(key);
+let complaintTime = new Date(parseInt(start));
+let deadline = new Date(complaintTime.getTime() + 24*60*60*1000);
+
+function updateTimer(){
+
+let now = new Date();
+let diff = deadline - now;
+
+if(diff <= 0){
+document.getElementById("timer").innerHTML = "Time Expired";
+return;
+}
+
+let hours = Math.floor(diff/(1000*60*60));
+let minutes = Math.floor((diff%(1000*60*60))/(1000*60));
+let seconds = Math.floor((diff%(1000*60))/1000);
+
+document.getElementById("timer").innerHTML =
+hours+"h "+minutes+"m "+seconds+"s";
+
+}
+
+updateTimer();
+setInterval(updateTimer,1000);
+
+</script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login - Public Issue System</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+}
+
+/* LEFT IMAGE */
+.left{
+    flex:1;
+    background: linear-gradient(
+        rgba(0,0,0,0.5),
+        rgba(0,0,0,0.5)
+    ),
+    url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f");
+    background-size:cover;
+    background-position:center;
+}
+
+/* RIGHT FORM */
+.right{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#111;
+}
+
+/* GLASS CARD */
+.form-box{
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(12px);
+    padding:40px;
+    border-radius:15px;
+    width:330px;
+    color:white;
+}
+
+.form-box h2{
+    margin-bottom:20px;
+    text-align:center;
+}
+
+/* INPUT STYLE */
+.input-group{
+    margin-bottom:15px;
+}
+
+.input-group input{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-bottom:2px solid #aaa;
+    background:transparent;
+    color:white;
+    outline:none;
+}
+
+.input-group input::placeholder{
+    color:#ccc;
+}
+
+/* BUTTON */
+.btn{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+/* LOGIN BUTTON */
+.login-btn{
+    background:#00c6ff;
+    color:white;
+}
+
+.login-btn:hover{
+    background:#0072ff;
+}
+
+/* SIGNUP BUTTON */
+.signup-btn{
+    background:transparent;
+    border:1px solid #00c6ff;
+    color:#00c6ff;
+}
+
+.signup-btn:hover{
+    background:#00c6ff;
+    color:white;
+}
+
+/* LINKS */
+.extra{
+    display:flex;
+    justify-content:space-between;
+    font-size:13px;
+    margin-top:10px;
+}
+
+.extra a{
+    color:#ccc;
+    text-decoration:none;
+}
+
+.extra a:hover{
+    color:white;
+}
+
+/* BACK */
+.back{
+    display:block;
+    margin-top:15px;
+    text-align:center;
+    text-decoration:none;
+    color:#ccc;
+}
+
+.back:hover{
+    color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="left"></div>
+
+<div class="right">
+    <div class="form-box">
+
+        <h2>Login</h2>
+
+        <form method="POST">
+            
+            <div class="input-group">
+                <input type="text" name="name" placeholder="Full Name">
+            </div>
+
+            <div class="input-group">
+                <input type="email" name="email" placeholder="Email address" required>
+            </div>
+
+            <div class="input-group">
+                <input type="text" name="phone" placeholder="Phone Number">
+            </div>
+
+            <div class="input-group">
+                <input type="password" name="password" placeholder="Password">
+            </div>
+
+            <div class="extra">
+                <a href="#">Forgot Password?</a>
+                <a href="#">Use OTP</a>
+            </div>
+
+            <button class="btn login-btn" type="submit">Login</button>
+
+            <button class="btn signup-btn" type="button">Sign Up</button>
+
+        </form>
+
+        <a href="/" class="back">← Back to Home</a>
+
+    </div>
+</div>
+
+</body>
+</html>

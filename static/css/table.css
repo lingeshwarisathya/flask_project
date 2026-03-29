@@ -1,0 +1,140 @@
+body {
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:#f4f6fb;
+}
+
+.layout {
+    display:flex;
+    min-height:100vh;
+}
+
+/* Sidebar (same as other pages) */
+.sidebar {
+    width:240px;
+    background:linear-gradient(180deg,#667eea,#764ba2);
+    color:white;
+    padding:25px 15px;
+}
+
+.sidebar .logo {
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.sidebar .logo i {
+    font-size:45px;
+}
+
+.sidebar nav a {
+    display:flex;
+    align-items:center;
+    padding:12px 15px;
+    margin:8px 0;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+    transition:0.3s;
+}
+
+.sidebar nav a i {
+    margin-right:10px;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background:rgba(255,255,255,0.2);
+}
+
+/* Main */
+.main {
+    flex:1;
+    padding:25px 40px;
+}
+
+.main h2 {
+    margin-bottom:25px;
+    color:#333;
+}
+
+/* Table Card */
+.table-card {
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+    overflow-x:auto;
+}
+
+table {
+    width:100%;
+    border-collapse:collapse;
+}
+
+th, td {
+    padding:12px 15px;
+    text-align:left;
+    border-bottom:1px solid #eee;
+}
+
+th {
+    background:#764ba2;
+    color:white;
+    border-radius:8px;
+}
+
+tr:hover {
+    background:#f1f1f1;
+}
+
+.badge {
+    padding:6px 12px;
+    border-radius:12px;
+    color:white;
+    font-weight:600;
+}
+
+.badge.pending {
+    background:#f7971e;
+}
+
+.badge.resolved {
+    background:#56ab2f;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+th,td{
+    padding:12px;
+    text-align:center;
+}
+
+th{
+    background:#764ba2;
+    color:white;
+}
+
+tr:nth-child(even){
+    background:#f4f6fb;
+}
+
+.status.pending{color:orange;font-weight:bold;}
+.status.solved{color:green;font-weight:bold;}
+
+.btn{
+    padding:6px 12px;
+    border-radius:6px;
+    color:white;
+    text-decoration:none;
+    font-size:14px;
+}
+
+.btn.green{background:#56ab2f;}
+.btn.orange{background:#f7971e;}
+

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Live Tracking</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<style>
+body {
+    font-family: Arial;
+    background:#0f172a;
+    color:white;
+}
+
+.container {
+    max-width:700px;
+    margin:auto;
+    padding:20px;
+}
+
+.card {
+    background:#1e293b;
+    padding:20px;
+    border-radius:15px;
+}
+
+.status {
+    font-weight:bold;
+}
+
+.chat {
+    margin-top:20px;
+}
+
+.msg {
+    padding:10px;
+    border-radius:10px;
+    margin:10px 0;
+    max-width:70%;
+}
+
+.user { background:#2563eb; margin-left:auto; }
+.system { background:#334155; }
+.worker { background:#16a34a; }
+
+img {
+    width:100%;
+    margin-top:10px;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<h2>🎟 {{ c.tracking_id }}</h2>
+
+<p class="status">
+Status:
+<span style="color:{% if c.status=='Resolved' %}lightgreen{% else %}orange{% endif %};">
+{{ c.status }}
+</span>
+</p>
+
+<hr>
+
+<!-- 💬 CHAT STYLE -->
+<div class="chat">
+
+<div class="msg user">
+👤 {{ c.description }}
+</div>
+
+<div class="msg system">
+📌 Complaint Registered<br>
+🕒 {{ c.created_at }}
+</div>
+
+{% if c.status == "Pending" %}
+<div class="msg system">
+⏳ Waiting for department action
+</div>
+{% endif %}
+
+{% if c.status == "Resolved" %}
+<div class="msg worker">
+🛠 Work Completed
+</div>
+
+<div class="msg system">
+✅ Issue Resolved
+</div>
+{% endif %}
+
+</div>
+
+<!-- 🖼 IMAGE -->
+{% if c.evidence %}
+<h3>Evidence</h3>
+<img src="/static/uploads/{{ c.evidence }}">
+{% endif %}
+
+<br><br>
+<h3>📍 Location</h3>
+
+<div id="map" style="height:300px;border-radius:10px;"></div>
+
+<script>
+fetch("/image_metadata/{{ c.evidence }}")
+.then(res => res.json())
+.then(data => {
+
+    console.log(data); // 🔥 debug பார்க்க
+
+    var lat = data.latitude;
+    var lon = data.longitude;
+
+    if(lat != null && lon != null){
+
+        var map = L.map('map').setView([lat, lon], 15);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap'
+        }).addTo(map);
+
+        L.marker([lat, lon]).addTo(map)
+            .bindPopup("Complaint Location")
+            .openPopup();
+
+    } else {
+
+        // 🔥 default location (Salem)
+        var map = L.map('map').setView([11.6643, 78.1460], 12);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap'
+        }).addTo(map);
+
+        L.marker([11.6643, 78.1460]).addTo(map)
+            .bindPopup("Default Location")
+            .openPopup();
+    }
+
+});
+</script>
+<br>
+<a href="/admin/dashboard">⬅ Back</a>
+<br>
+</div>
+
+</div>
+
+</body>
+</html>

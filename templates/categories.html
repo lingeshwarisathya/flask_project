@@ -1,0 +1,104 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Select Category - Public Issue System</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/category.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+/* ✅ Sidebar color (black + brown gradient) */
+.sidebar{
+    background:linear-gradient(180deg,#1e1e1e,#3e2723);
+    color:white;
+}
+
+.sidebar a{
+    color:white;
+}
+
+.sidebar a:hover{
+    background:rgba(255,255,255,0.1);
+}
+
+/* 🔥 icon hover animation */
+.category-card i{
+    transition:0.3s;
+}
+
+.category-card:hover i{
+    transform:scale(1.2);
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <i class="fas fa-city"></i>
+            <h2>DCMP</h2>
+        </div>
+        <nav>
+            <a href="/dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+            <a href="/categories" class="active"><i class="fas fa-plus-circle"></i> Register Complaint</a>
+            <a href="/pending"><i class="fas fa-hourglass-half"></i> Pending Problems</a>
+            <a href="/resolved"><i class="fas fa-check-circle"></i> Resolved Problems</a>
+            <a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </nav>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main">
+        <h2>Select Complaint Category</h2>
+
+        <div class="category-grid">
+
+            <a href="/complaint/water" class="category-card">
+                <i class="fas fa-tint" style="color:#2196f3;"></i>
+                <p>Water</p>
+            </a>
+
+            <a href="/complaint/road" class="category-card">
+                <i class="fas fa-road" style="color:#795548;"></i>
+                <p>Road</p>
+            </a>
+
+            <a href="/complaint/school" class="category-card">
+                <i class="fas fa-school" style="color:#ff9800;"></i>
+                <p>School</p>
+            </a>
+
+            <a href="/complaint/hospital" class="category-card">
+                <i class="fas fa-hospital" style="color:#e91e63;"></i>
+                <p>Hospital</p>
+            </a>
+
+            <a href="/complaint/food" class="category-card">
+                <i class="fas fa-utensils" style="color:#4caf50;"></i>
+                <p>Food</p>
+            </a>
+
+            <a href="/complaint/police" class="category-card">
+                <i class="fas fa-user-shield" style="color:#3f51b5;"></i>
+                <p>Police</p>
+            </a>
+
+            <a href="/complaint/other" class="category-card">
+                <i class="fas fa-layer-group" style="color:#9e9e9e;"></i>
+                <p>Other</p>
+            </a>
+
+        </div>
+    </main>
+
+</div>
+
+</body>
+</html>

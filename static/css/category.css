@@ -1,0 +1,92 @@
+body {
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:#f4f6fb;
+}
+
+.layout {
+    display:flex;
+    min-height:100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width:240px;
+    background:linear-gradient(180deg,#667eea,#764ba2);
+    color:white;
+    padding:25px 15px;
+}
+
+.sidebar .logo {
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.sidebar .logo i {
+    font-size:45px;
+}
+
+.sidebar nav a {
+    display:flex;
+    align-items:center;
+    padding:12px 15px;
+    margin:8px 0;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+    transition:0.3s;
+}
+
+.sidebar nav a i {
+    margin-right:10px;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background:rgba(255,255,255,0.2);
+}
+
+/* Main */
+.main {
+    flex:1;
+    padding:25px 40px;
+}
+
+.main h2 {
+    margin-bottom:25px;
+    color:#333;
+}
+
+/* Category Grid */
+.category-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    gap:20px;
+}
+
+.category-card {
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    color:#333;
+    text-decoration:none;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+    transition:0.3s;
+}
+
+.category-card i {
+    font-size:40px;
+    color:#764ba2;
+    margin-bottom:10px;
+}
+
+.category-card p {
+    font-size:16px;
+    font-weight:600;
+}
+
+.category-card:hover {
+    transform:translateY(-5px);
+    box-shadow:0 12px 30px rgba(0,0,0,.15);
+}

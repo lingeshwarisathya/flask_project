@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/table.css') }}">
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+<aside class="sidebar">
+    <h2>DCMP Admin</h2>
+
+    <a href="/admin/dashboard" class="active">Dashboard</a>
+    <a href="/admin/complaints">All Complaints</a>
+
+    <hr>
+
+    <h4 style="margin-top:10px;">Departments</h4>
+
+<a href="/admin/road">🚧 Road</a>
+<a href="/admin/water">💧 Water</a>
+<a href="/admin/eb">⚡ EB</a>
+<a href="/admin/sanitation">🧹 Sanitation</a>
+<a href="/admin/food">🍔 Food</a>
+<a href="/admin/school">🏫 School</a>
+<a href="/admin/hospital">🏥 Hospital</a>
+<a href="/admin/police">👮 Police</a>
+<a href="/admin/other">📌 Other</a>
+
+    <hr>
+
+    <a href="/admin/logout">Logout</a>
+</aside>
+
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <h1>Dashboard</h1>
+
+        <!-- SUMMARY CARDS -->
+        <div class="cards">
+            <div class="card blue">
+                Total<br>
+                <span>{{ total }}</span>
+            </div>
+
+            <div class="card orange">
+                Pending<br>
+                <span>{{ pending }}</span>
+            </div>
+
+            <div class="card green">
+                Solved<br>
+                <span>{{ solved }}</span>
+            </div>
+        </div>
+
+        <hr style="margin:30px 0;">
+
+        <!-- COMPLAINT TABLE -->
+        <h2>Recent Complaints</h2>
+
+        <div style="display:flex;flex-wrap:wrap;gap:15px;">
+
+{% for c in complaints %}
+<div style="background:white;padding:15px;border-radius:12px;width:250px;box-shadow:0 0 10px rgba(0,0,0,0.1);">
+
+    <h3>{{ c.tracking_id }}</h3>
+
+    <p><b>{{ c.title }}</b></p>
+
+    <p style="color:gray;">{{ c.category }}</p>
+
+    <p>
+        Status:
+        <span style="color:
+        {% if c.status=='Resolved' %}green{% else %}orange{% endif %};">
+        {{ c.status }}
+        </span>
+    </p>
+
+    <a href="/admin/view/{{ c.id }}/{{ c.category }}">
+        👉 View Details
+    </a>
+
+</div>
+{% endfor %}
+
+</div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,94 @@
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:#f4f6fb;
+}
+
+.admin-layout{
+    display:flex;
+    min-height:100vh;
+}
+
+.sidebar{
+    width:230px;
+    background:linear-gradient(180deg,#667eea,#764ba2);
+    color:white;
+    padding:20px;
+}
+
+.sidebar h2{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.sidebar a{
+    display:block;
+    padding:12px;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+    margin-bottom:10px;
+}
+
+.sidebar a:hover,
+.sidebar a.active{
+    background:rgba(255,255,255,0.2);
+}
+
+.main{
+    flex:1;
+    padding:30px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+
+.card{
+    padding:30px;
+    border-radius:15px;
+    color:white;
+    font-size:18px;
+    text-align:center;
+}
+
+.card span{
+    font-size:36px;
+    font-weight:bold;
+}
+
+.blue{background:#2193b0;}
+.orange{background:#f7971e;}
+.green{background:#56ab2f;}
+
+/* Login */
+.login-box{
+    width:350px;
+    margin:120px auto;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 8px 25px rgba(0,0,0,.15);
+}
+
+.login-box input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:10px;
+    border:1px solid #ccc;
+}
+
+.login-box button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#764ba2;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}

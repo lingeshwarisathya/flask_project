@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Login - DCMP</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') no-repeat center center/cover;
+        }
+
+        /* overlay */
+        body::before{
+            content:"";
+            position:absolute;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.4);
+        }
+
+        /* login box */
+        .login-box{
+            position:relative;
+            width:350px;
+            padding:30px;
+            border-radius:15px;
+            backdrop-filter: blur(10px);
+            background:rgba(255,255,255,0.1);
+            box-shadow:0 8px 25px rgba(0,0,0,0.3);
+            text-align:center;
+            color:#fff;
+        }
+
+        .login-box h2{
+            margin-bottom:20px;
+        }
+
+        /* inputs */
+        .login-box input{
+            width:100%;
+            padding:12px;
+            margin:10px 0;
+            border:none;
+            border-radius:30px;
+            outline:none;
+            background:rgba(255,255,255,0.2);
+            color:#fff;
+        }
+
+        .login-box input::placeholder{
+            color:#eee;
+        }
+
+        /* button */
+        .login-box button{
+            width:100%;
+            padding:12px;
+            margin-top:15px;
+            border:none;
+            border-radius:30px;
+            background:#ff6a3d;
+            color:#fff;
+            font-size:16px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .login-box button:hover{
+            background:#ff3d00;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="login-box">
+    <h2>Admin Login</h2>
+
+    <form method="POST">
+        <input type="text" name="username" placeholder="Admin Username" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+    </form>
+</div>
+
+</body>
+</html>

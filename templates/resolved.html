@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Resolved Complaints - Public Issue System</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/table.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <i class="fas fa-city"></i>
+            <h2>PIMS</h2>
+        </div>
+        <nav>
+            <a href="/dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+            <a href="/categories"><i class="fas fa-plus-circle"></i> Register Complaint</a>
+            <a href="/resolved" class="active"><i class="fas fa-check-circle"></i> Resolved Complaints</a>
+            <a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </nav>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main">
+        <h2>Resolved Complaints</h2>
+
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Description</th>
+                        <th>Evidence</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                <!-- WATER -->
+                {% for comp in water %}
+                <tr>
+                    <td>{{ comp.id }}</td>
+                    <td>{{ comp.title }}</td>
+                    <td>Water</td>
+                    <td>{{ comp.description }}</td>
+                    <td>
+                        {% if comp.evidence %}
+                        <a href="{{ url_for('static', filename='uploads/' + comp.evidence) }}" target="_blank">View</a>
+                        {% else %} N/A {% endif %}
+                    </td>
+                    <td><span class="badge resolved">Resolved</span></td>
+                </tr>
+                {% endfor %}
+
+                <!-- FOOD -->
+                {% for comp in food %}
+                <tr>
+                    <td>{{ comp.id }}</td>
+                    <td>{{ comp.title }}</td>
+                    <td>Food</td>
+                    <td>{{ comp.description }}</td>
+                    <td>
+                        {% if comp.evidence %}
+                        <a href="{{ url_for('static', filename='uploads/' + comp.evidence) }}" target="_blank">View</a>
+                        {% else %} N/A {% endif %}
+                    </td>
+                    <td><span class="badge resolved">Resolved</span></td>
+                </tr>
+                {% endfor %}
+
+                <!-- ROAD -->
+                {% for comp in road %}
+                <tr>
+                    <td>{{ comp.id }}</td>
+                    <td>{{ comp.title }}</td>
+                    <td>Road</td>
+                    <td>{{ comp.description }}</td>
+                    <td>
+                        {% if comp.evidence %}
+                        <a href="{{ url_for('static', filename='uploads/' + comp.evidence) }}" target="_blank">View</a>
+                        {% else %} N/A {% endif %}
+                    </td>
+                    <td><span class="badge resolved">Resolved</span></td>
+                </tr>
+                {% endfor %}
+
+                <!-- SANITATION -->
+                {% for comp in sanitation %}
+                <tr>
+                    <td>{{ comp.id }}</td>
+                    <td>{{ comp.title }}</td>
+                    <td>Sanitation</td>
+                    <td>{{ comp.description }}</td>
+                    <td>
+                        {% if comp.evidence %}
+                        <a href="{{ url_for('static', filename='uploads/' + comp.evidence) }}" target="_blank">View</a>
+                        {% else %} N/A {% endif %}
+                    </td>
+                    <td><span class="badge resolved">Resolved</span></td>
+                </tr>
+                {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

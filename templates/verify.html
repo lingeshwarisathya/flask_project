@@ -1,0 +1,189 @@
+<!DOCTYPE html>  
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>OTP Verification</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background: linear-gradient(
+        rgba(0,0,0,0.6),
+        rgba(0,0,0,0.6)
+    ),
+    url("https://manual-crimson-4dwtuyrdps.edgeone.app/verify.jpg");
+
+    background-size:cover;
+    background-position:center;
+}
+
+/* GLASS CARD */
+.verify-box{
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    padding:40px;
+    border-radius:15px;
+    width:320px;
+    color:white;
+    text-align:center;
+}
+
+/* TITLE */
+.verify-box h2{
+    margin-bottom:10px;
+}
+
+/* TEXT */
+.verify-box p{
+    font-size:14px;
+    color:#ccc;
+    margin-bottom:20px;
+}
+
+/* INPUT */
+.input-group input{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-bottom:2px solid #aaa;
+    background:transparent;
+    color:white;
+    outline:none;
+    text-align:center;
+    letter-spacing:6px;
+    font-size:18px;
+}
+
+.input-group input::placeholder{
+    color:#ccc;
+}
+
+/* VERIFY BUTTON */
+.verify-btn{
+    width:100%;
+    padding:10px;
+    margin-top:20px;
+    background:#00c6ff;
+    border:none;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.verify-btn:hover{
+    background:#0072ff;
+}
+
+/* TIMER */
+.timer{
+    margin-top:15px;
+    font-size:14px;
+    color:#ccc;
+}
+
+/* RESEND BUTTON */
+#resend-btn{
+    width:100%;
+    padding:8px;
+    margin-top:10px;
+    background:transparent;
+    border:1px solid #00c6ff;
+    color:#00c6ff;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+#resend-btn:hover{
+    background:#00c6ff;
+    color:white;
+}
+
+/* BACK LINK */
+.back{
+    display:block;
+    margin-top:15px;
+    text-decoration:none;
+    color:#ccc;
+}
+
+.back:hover{
+    color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="verify-box">
+
+    <h2>OTP Verification 🔐</h2>
+    <p>Enter the OTP sent to your email</p>
+
+    <form method="POST">
+        <div class="input-group">
+            <input type="text" name="otp" placeholder="------" required>
+        </div>
+
+        <button class="verify-btn" type="submit">Verify OTP</button>
+    </form>
+
+    <p class="timer">Time left: <span id="countdown">02:00</span></p>
+
+    <button id="resend-btn" onclick="resendOTP()" disabled>Resend OTP</button>
+
+    <a href="/login" class="back">← Back to Login</a>
+
+</div>
+
+<script>
+let countdownEl = document.getElementById("countdown");
+let resendBtn = document.getElementById("resend-btn");
+let timeLeft = 120;
+
+let timer = setInterval(() => {
+    let minutes = String(Math.floor(timeLeft / 60)).padStart(2,'0');
+    let seconds = String(timeLeft % 60).padStart(2,'0');
+    countdownEl.textContent = `${minutes}:${seconds}`;
+    timeLeft--;
+
+    if(timeLeft < 0){
+        clearInterval(timer);
+        resendBtn.disabled = false;
+    }
+},1000);
+
+function resendOTP(){
+    alert("New OTP sent!");
+    resendBtn.disabled = true;
+    timeLeft = 120;
+
+    timer = setInterval(() => {
+        let minutes = String(Math.floor(timeLeft / 60)).padStart(2,'0');
+        let seconds = String(timeLeft % 60).padStart(2,'0');
+        countdownEl.textContent = `${minutes}:${seconds}`;
+        timeLeft--;
+
+        if(timeLeft < 0){
+            clearInterval(timer);
+            resendBtn.disabled = false;
+        }
+    },1000);
+}
+</script>
+
+</body>
+</html>

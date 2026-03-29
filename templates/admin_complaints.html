@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ dept }} Complaints</title>
+    <style>
+        body { font-family: Arial; background:#f9f9f9; }
+        table { width:100%; border-collapse: collapse; }
+        th, td { border:1px solid #ccc; padding:8px; text-align:center; }
+        th { background:#333; color:white; }
+        select, button { padding:5px; }
+    </style>
+</head>
+<body>
+
+<h2>{{ dept }} Department Complaints</h2>
+<a href="/admin/dashboard">⬅ Back</a>
+
+<table>
+<tr>
+    <th>ID</th>
+    <th>Email</th>
+    <th>Title</th>
+    <th>Description</th>
+    <th>Evidence</th>
+    <th>Status</th>
+    <th>Update</th>
+</tr>
+
+{% for c in complaints %}
+<tr>
+    <td>{{ c.id }}</td>
+    <td>{{ c.email }}</td>
+    <td>{{ c.title }}</td>
+    <td>{{ c.description }}</td>
+    <td>
+        {% if c.evidence %}
+        <a href="/static/uploads/{{ c.evidence }}" target="_blank">View</a>
+        {% else %}No File{% endif %}
+    </td>
+
+    <td>{{ c.status }}</td>
+
+    <td>
+        <form method="post" action="/admin/update/{{ c.id }}/{{ dept|lower }}">
+            <select name="status">
+                <option value="Pending">Pending</option>
+                <option value="Resolved">Resolved</option>
+            </select>
+            <button type="submit">Update</button>
+        </form>
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+</body>
+</html>
